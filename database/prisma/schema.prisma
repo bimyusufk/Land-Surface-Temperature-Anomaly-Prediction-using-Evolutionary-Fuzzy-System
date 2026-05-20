@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model RawObservation {
+  id                 Int      @id @default(autoincrement())
+  category           String
+  sourceId           String
+  latitude           Float
+  longitude          Float
+  date               DateTime
+  modisTile          String
+  lineY1km           Float?
+  sampleX1km         Float?
+  lstDay1km          Float?
+  lstNight1km        Float?
+  qcDay              Float?
+  qcNight            Float?
+  qcDayBitmask       String?
+  qcDayModland       String?
+  qcDayModlandDesc   String?
+  qcDayQualityFlag   String?
+  qcDayQualityDesc   String?
+  qcDayEmisError     String?
+  qcDayEmisDesc      String?
+  qcDayLstError      String?
+  qcDayLstErrorDesc  String?
+  qcNightBitmask     String?
+  qcNightModland     String?
+  qcNightModlandDesc String?
+  qcNightQualityFlag String?
+  qcNightQualityDesc String?
+  qcNightEmisError   String?
+  qcNightEmisDesc    String?
+  qcNightLstError    String?
+  qcNightLstErrorDesc String?
+
+  @@index([date])
+  @@index([category])
+  @@index([sourceId])
+  @@unique([category, sourceId, date, modisTile])
+}
+
+model ProcessedObservation {
+  id               Int      @id @default(autoincrement())
+  date             DateTime @unique
+  year             Int
+  month            Int
+  doy              Int
+  lstDayRaw        Float?
+  lstNightRaw      Float?
+  lstDayClean      Float?
+  lstNightClean    Float?
+  lstDayFinal      Float?
+  lstNightFinal    Float?
+  dtd              Float?
+  dtdFinal         Float?
+  daySource        String?
+  nightSource      String?
+  gapDay           Int?
+  gapNight         Int?
+  lstDayRoll7      Float?
+  lstDayRoll30     Float?
+  lstDayAnomalyScore Float?
+  lstDayLag1       Float?
+  lstDayLag7       Float?
+  lstDayDiff1      Float?
+  lstDayH1         Float?
+  lstDayH3         Float?
+  lstDayH7         Float?
+
+  @@index([date])
+  @@index([year])
+  @@index([month])
+}
